@@ -1,6 +1,6 @@
-﻿# Robot Lab Day 0: Set up your laptop and write your first Python
+# Robot Lab Day 1: Set up your laptop and write your first Python
 
-Robot Lab · Day 0 student guide
+Robot Lab · Day 1 student guide
 
 ## Welcome
 
@@ -8,14 +8,14 @@ Today you get your Windows laptop ready for Robot Lab. You will open a robot sim
 
 You do not need to know programming. School maths is enough.
 
-Day 0 has two parts. Do them in order.
+Day 1 has two parts. Do them in order.
 
 | Part | What you do | Time |
 | --- | --- | --- |
 | A. Set up your laptop | Install four tools, download the course files, run a check | 45 to 75 minutes |
 | B. Python in thirty minutes | Write small programs and read an error | 30 minutes |
 
-Finish Part A **at least one day before Day 1**. Then there is time to get help if something fails.
+Try to finish Part A **before the workshop starts**. Then there is time to get help if something fails.
 
 ### All the links you need
 
@@ -28,8 +28,8 @@ Keep this page open. Every link in this guide is also here.
 | Course home page (code and this guide) | [github.com/krishnajith97/robot-lab-workshop](https://github.com/krishnajith97/robot-lab-workshop) |
 | Python | [python.org/downloads/windows](https://www.python.org/downloads/windows/) |
 | uv (install command in step 1.2) | [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/) |
-| VS Code | [code.visualstudio.com](https://code.visualstudio.com/) |
-| Day 0 submission form | **\[submission form link\]** |
+| VS Code | [code.visualstudio.com/download](https://code.visualstudio.com/download) |
+| Day 1 submission form | **\[submission form link\]** |
 
 ### What you need
 
@@ -41,10 +41,25 @@ Keep this page open. Every link in this guide is also here.
 
 ### How to read this guide
 
-- **Grey boxes** are things you type, or copy and paste.
-- **Bold words** are buttons or menu items you click.
-- **Predict first** means: write down your guess before you run the program. A wrong guess is fine. Comparing is how you learn.
-- Answers are on the last page. Try first, then look.
+**Grey box: type this.** A grey box holds a command or code. Type it exactly, or copy and paste it. Then press Enter. For example:
+
+```
+python --version
+```
+
+**Bold words: click this.** Bold words are buttons or menus on your screen. For example: click **Install Now**.
+
+**Red IMPORTANT: do not skip.** For example:
+
+<strong class="imp">IMPORTANT:</strong> Tick **Add python.exe to PATH**.
+
+**Predict first: guess before you run.** Write down your guess, then run the program and compare. For example:
+
+**Predict first.** What will `print(2 + 3)` show? Write your guess first.
+
+A wrong guess is fine. Comparing is how you learn.
+
+**Answers** are on the last page. Try first, then look.
 
 ### New words
 
@@ -58,27 +73,6 @@ Keep this page open. Every link in this guide is also here.
 | Terminal | A command box inside VS Code. It works like PowerShell |
 
 ## Part A. Set up your laptop
-
-### What success looks like
-
-At the end of Part A, a window opens with a robot arm on a table. The arm swings, stops and comes back. VS Code shows six **OK** lines and a success code.
-
-![The arm at its start pose, swinging, and back at the start pose](images/01_success_frames.png)
-
-*A working setup: the arm starts straight, swings, then returns to where it started.*
-
-![Top view of the scene with each part labelled](images/02_scene_parts.png)
-
-*The scene from above. x points right and y points up, like graph paper.*
-
-| Part | What it is |
-| --- | --- |
-| Dark circle on the left | The shoulder joint. It is fixed to the table. |
-| Blue bar | The first link, 20 cm long |
-| Green bar | The second link, 20 cm long. It joins the blue bar at the elbow. |
-| Small black disc | The pusher. It touches the puck. |
-| Orange disc | The puck. You push it during the course. |
-| Yellow circle | The goal |
 
 ### Step 1. Install four things
 
@@ -94,9 +88,16 @@ Install them in this order. Each one needs the one before it.
 #### 1.1 Install Python
 
 1. Open [python.org/downloads/windows](https://www.python.org/downloads/windows/).
-2. Under **Stable Releases**, find the newest **Python 3.14**. Click **Download Windows installer (64-bit)**.
+2. Under **Stable Releases**, find the newest **Python 3.14**. Under it, click **Windows installer (64-bit)**.
+
+![python.org Stable Releases list with Python 3.14.11 and its Windows installer (64-bit) link in red boxes](images/17_python_org_download.png)
+
+*Pick Python 3.14 and the Windows installer (64-bit). Your numbers after 3.14 may be newer.*
+
 3. Open the file you downloaded.
-4. On the first screen, tick **Add python.exe to PATH**. This box is at the bottom. Do not miss it.
+4. On the first screen, tick **Add python.exe to PATH**. This box is at the bottom.
+
+<strong class="imp">IMPORTANT:</strong> Do not miss **Add python.exe to PATH**. Without it, Python will not work in PowerShell.
 5. Click **Install Now**. Wait for "Setup was successful". Click **Close**.
 
 **\[Screenshot needed\]** The first screen of the Python installer, with Add python.exe to PATH ticked.
@@ -110,7 +111,13 @@ Install them in this order. Each one needs the one before it.
 python --version
 ```
 
-You should see `Python 3.14` and more numbers. Any Python 3.12 or newer works. Keep this window open.
+3. You should see `Python 3.14` and more numbers, like this:
+
+![PowerShell showing python --version and the answer Python 3.13.9](images/18_python_version.png)
+
+*This laptop has Python 3.13.9. Any Python 3.12 or newer works.*
+
+Keep this window open.
 
 #### 1.2 Install uv
 
@@ -142,10 +149,14 @@ You should see `uv` and a version number. Any number is fine.
 
 #### 1.3 Install VS Code
 
-1. Open [code.visualstudio.com](https://code.visualstudio.com/). Click **Download for Windows**.
+1. Open [code.visualstudio.com/download](https://code.visualstudio.com/download). Click the **Windows** download button.
 2. Open the downloaded file. Accept the agreement. Click **Next**.
-3. On the **Select Additional Tasks** screen, tick both **Add "Open with Code" action** boxes. Check that **Add to PATH** is ticked.
-4. Click **Next**, then **Install**, then **Finish**.
+3. On the **Select Additional Tasks** screen, tick both **Add "Open with Code" action** boxes.
+4. Check that **Add to PATH** is ticked.
+
+<strong class="imp">IMPORTANT:</strong> **Add to PATH** must be ticked. Without it, VS Code cannot run your commands.
+
+5. Click **Next**, then **Install**, then **Finish**.
 
 **\[Screenshot needed\]** The VS Code installer's Select Additional Tasks screen with the boxes ticked.
 
@@ -241,9 +252,38 @@ The check saves a picture in **results\\first\_run.png**. Click it in the VS Cod
 1. Click inside the simulator window. Press **Backspace**. The arm goes back to the start.
 2. Close the simulator window.
 3. Run `uv run check.py` again. This time it opens in a few seconds.
-4. Copy your success code into the Day 0 form: **\[submission form link\]**.
+4. Copy your success code into the Day 1 form: **\[submission form link\]**.
 
 If a step fails, do not keep trying. Take a screenshot of the error and send it with the form.
+
+### What success looks like
+
+You are done with Part A when you see all of this:
+
+- A window with a robot arm on a table. The arm swings, stops and comes back.
+- Six **OK** lines and a success code in the VS Code terminal.
+- The picture **results\\first\_run.png** in your course folder.
+
+![The arm at its start pose, swinging, and back at the start pose](images/01_success_frames.png)
+
+*A working setup: the arm starts straight, swings, then returns to where it started.*
+
+![VS Code terminal showing six OK lines and a success code, with the simulator window open beside it](images/06_check_passed.png)
+
+*The success output: six OK lines and your success code.*
+
+![Top view of the scene with each part labelled](images/02_scene_parts.png)
+
+*The scene from above. x points right and y points up, like graph paper.*
+
+| Part | What it is |
+| --- | --- |
+| Dark circle on the left | The shoulder joint. It is fixed to the table. |
+| Blue bar | The first link, 20 cm long |
+| Green bar | The second link, 20 cm long. It joins the blue bar at the elbow. |
+| Small black disc | The pusher. It touches the puck. |
+| Orange disc | The puck. You push it during the course. |
+| Yellow circle | The goal |
 
 ### If something goes wrong
 
@@ -396,10 +436,10 @@ Run it. It prints **True**. The error is 2. The tolerance is 2. "Less than or eq
 
 Put the 4 spaces back. Save and run again. Errors are normal. Every programmer reads them every day.
 
-### Before Day 1, check that you can
+### Before Day 2, check that you can
 
 - [ ] Run `uv run check.py` and see six OK lines and a success code
-- [ ] Submit your success code in the Day 0 form
+- [ ] Submit your success code in the Day 1 form
 - [ ] Change a number in warmup.py, run it, and explain the new result
 - [ ] Predict what the loop prints before you run it
 - [ ] Write one close\_enough call that gives True and one that gives False

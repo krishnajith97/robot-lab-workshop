@@ -15,7 +15,7 @@ h2 { font-size: 16pt; color: #0b4f8a; border-bottom: 2px solid #0b4f8a; padding-
 h2.newpage { page-break-before: always; }
 h3 { font-size: 13pt; margin-top: 18px; }
 h4 { font-size: 12pt; margin-top: 16px; color: #333; }
-pre { background: #eeeeee; border-radius: 6px; padding: 8px 12px; font-size: 10.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+pre { background: #eeeeee; border-radius: 6px; padding: 8px 12px; margin: 2px 0 12px; font-size: 10.5pt; white-space: pre-wrap; page-break-inside: avoid; }
 code { font-family: Consolas, monospace; background: #eeeeee; padding: 0 3px; border-radius: 3px; }
 pre code { padding: 0; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0; page-break-inside: avoid; font-size: 10.5pt; }
@@ -26,6 +26,10 @@ p > em:only-child { display: block; text-align: center; color: #555; font-size: 
 blockquote { border-left: 4px solid #0b4f8a; background: #f3f7fb; margin: 10px 0; padding: 4px 12px; }
 a { color: #0b5cad; }
 .byline { color: #666; }
+ol, ul { margin-bottom: 4px; }
+ol + pre, ul + pre { margin-left: 26px; }
+ol + p > img, ol + p:has(img) { margin-top: 4px; }
+.imp { color: #fff; background: #d32020; padding: 1px 6px; border-radius: 4px; }
 """
 
 src = Path(sys.argv[1]).resolve()
@@ -40,7 +44,9 @@ html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></
 tmp = src.with_suffix(".print.html")
 tmp.write_text(html, encoding="utf-8")
 pdf = src.with_suffix(".pdf")
+out = src.with_name(src.stem + ".new.pdf")
 subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                f"--print-to-pdf={pdf}", tmp.as_uri()], check=True, capture_output=True)
+                f"--print-to-pdf={out}", tmp.as_uri()], check=True, capture_output=True)
 tmp.unlink()
+out.replace(pdf)
 print(pdf, pdf.stat().st_size, "bytes")

@@ -8,3 +8,4 @@ docs/reference/robot-lab-teaching-handbook.pdf
 course-kit/robot-lab/results/
 
 dist/
+*.new.pdf

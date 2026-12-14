@@ -1,4 +1,4 @@
-"""Robot Lab Day 0 check: physics, graphics, reset and saving.
+"""Robot Lab Day 1 check: physics, graphics, reset and saving.
 
 Run with the launcher for your system, or:  uv run --locked check.py
 """
@@ -115,7 +115,7 @@ def main(headless: bool):
     code = "RL-" + hashlib.sha1(raw.encode()).hexdigest()[:6].upper()
     print("-" * 40)
     print(f"All checks passed. Your success code is: {code}")
-    print("Copy this code into the Day 0 submission form.")
+    print("Copy this code into the Day 1 submission form.")
     if "viewer" in state:
         print("\nThe simulator window stays open. Close it when you are done.")
         while state["viewer"].is_running():
