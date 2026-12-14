@@ -4,7 +4,7 @@ A 7-day beginner robotics workshop. You program a simulated robot arm in Python 
 
 ## Students: start here
 
-1. **Read the Day 0 guide:** [Day 0 student guide (PDF)](docs/day0/day0-student-guide.pdf). You can also [read it online](docs/day0/day0-student-guide.md).
+1. **Read the Day 1 guide:** [Day 1 student guide (PDF)](docs/day0/day0-student-guide.pdf). You can also [read it online](docs/day0/day0-student-guide.md).
 2. **Download the course files:** [robot-lab.zip](https://github.com/krishnajith97/robot-lab-workshop/releases/latest/download/robot-lab.zip)
    (or open the [download page](https://github.com/krishnajith97/robot-lab-workshop/releases/latest)).
 3. Extract the ZIP into your **Documents** folder and follow the guide from step 1.4.
@@ -24,7 +24,7 @@ uv run check.py
 ## For teachers and contributors
 
 - `course-kit/robot-lab/`: the folder students get. The release ZIP `robot-lab.zip` is built from it (without `.venv` and `results`).
-- `docs/day0/`: the Day 0 student guide (Markdown source, PDF, images).
+- `docs/day0/`: the Day 1 student guide (Markdown source, PDF, images).
 - `tools/build_pdf.py`: rebuilds a guide PDF from its Markdown with Microsoft Edge.
 - `tools/figures/`: scripts that made the guide images.
 - `CLAUDE.md`: context, decisions and open items.
