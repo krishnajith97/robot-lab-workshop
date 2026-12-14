@@ -57,14 +57,22 @@ Build each piece when its day is written, keep starter files and solutions separ
 - Krishna exports the guide to PDF for students. A Claude Doc version of Day 0 also exists:
   https://claude.ai/artifact/HxYczhdZPNUC8B3Mci5QHU (the Markdown here was exported from it on 14 Dec 2026).
 
+## Publishing
+
+- Public repo: https://github.com/krishnajith97/robot-lab-workshop. The handbook PDF is gitignored
+  (a friend's work, kept local).
+- Students download `robot-lab.zip` from the GitHub release (stable link:
+  `.../releases/latest/download/robot-lab.zip`). After changing `course-kit/robot-lab`, rebuild the ZIP so it
+  extracts to a top-level `robot-lab/` folder without `.venv` or `results`, and upload it to a new release.
+- Rebuild a guide PDF: `uv run --no-project --with markdown python tools/build_pdf.py docs/day0/day0-student-guide.md`.
+
 ## Day 0 open items
 
-- Four Windows screenshots marked `[Screenshot needed]` in `docs/day0/day0-student-guide.md`:
-  Python installer with Add to PATH, `python --version` in PowerShell, VS Code installer extra-tasks screen,
-  VS Code Python extension.
-- Fill in the course ZIP link and the Day 0 submission form link.
-- Test on a real Windows laptop: Python 3.14 + `uv sync`, `uv run check.py`, Start-Windows.bat, and that
-  pressing Backspace in the simulator window resets it (the guide says so; not yet verified).
+- Two Windows screenshots still marked `[Screenshot needed]`: the Python installer with Add to PATH, and the
+  VS Code installer's Select Additional Tasks screen.
+- Fill in the Day 0 submission form link (two places in the guide).
+- `uv run check.py` passed on Windows 11 with Python 3.13 (14 Dec 2026). Still to test: Python 3.14,
+  Start-Windows.bat, and that pressing Backspace in the simulator window resets it.
 - The VS Code screenshots in the guide were taken on Linux (the terminal prompt shows `robot-lab>`, and the
   check prints "Linux"). Replace them with Windows captures if wanted.
 

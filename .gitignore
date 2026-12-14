@@ -7,3 +7,4 @@ course-kit/robot-lab/results/*.png
 docs/reference/robot-lab-teaching-handbook.pdf
 course-kit/robot-lab/results/
 
+dist/

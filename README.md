@@ -1,10 +1,30 @@
 # Robot Lab workshop
 
-Study material and course kit for a 7-day beginner robotics workshop (Python + MuJoCo, 2-link arm pushing a puck).
+A 7-day beginner robotics workshop. You program a simulated robot arm in Python and MuJoCo to push a puck into a goal. You need Windows 10 or 11. No programming experience needed.
 
-- `docs/day0/day0-student-guide.md` and `.pdf`: the Day 0 student guide (setup on Windows, Python in thirty minutes)
-- `course-kit/robot-lab/`: the folder students download
-- `docs/reference/robot-lab-teaching-handbook.pdf`: the curriculum this follows
-- `CLAUDE.md`: context, decisions and open items for working on this with Claude Code
+## Students: start here
 
-Make the student ZIP from `course-kit/robot-lab` (the whole folder, so students get a `robot-lab` folder when they extract it).
+1. **Read the Day 0 guide:** [Day 0 student guide (PDF)](docs/day0/day0-student-guide.pdf). You can also [read it online](docs/day0/day0-student-guide.md).
+2. **Download the course files:** [robot-lab.zip](https://github.com/krishnajith97/robot-lab-workshop/releases/latest/download/robot-lab.zip)
+   (or open the [download page](https://github.com/krishnajith97/robot-lab-workshop/releases/latest)).
+3. Extract the ZIP into your **Documents** folder and follow the guide from step 1.4.
+
+Do not use GitHub's green **Code > Download ZIP** button. It gives you the whole project, not the course folder.
+
+Already use git? You can clone instead:
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/krishnajith97/robot-lab-workshop.git
+cd robot-lab-workshop\course-kit\robot-lab
+uv sync
+uv run check.py
+```
+
+## For teachers and contributors
+
+- `course-kit/robot-lab/`: the folder students get. The release ZIP `robot-lab.zip` is built from it (without `.venv` and `results`).
+- `docs/day0/`: the Day 0 student guide (Markdown source, PDF, images).
+- `tools/build_pdf.py`: rebuilds a guide PDF from its Markdown with Microsoft Edge.
+- `tools/figures/`: scripts that made the guide images.
+- `CLAUDE.md`: context, decisions and open items.

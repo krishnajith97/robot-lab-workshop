@@ -14,3 +14,7 @@ On Windows it is simpler to take new screenshots by hand (Win + Shift + S) and s
 `docs/day0/images/` under the same file names.
 
 Render the scene headless: `MUJOCO_GL=egl uv run python make_figures_v1.py` (Linux).
+
+## Windows screenshots (14 to 16)
+
+`capture_window.ps1` captures one window to PNG. `annotate_windows_shots.py` crops and adds callouts. It reads raw_release.png (Edge headless screenshot of the release page), raw_ps_versions.png and raw_vscode_ext.png from docs/day0/images. The raw files were deleted after use, so capture them again first.
