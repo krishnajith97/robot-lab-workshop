@@ -1,0 +1,44 @@
+<mujoco model="robot_lab_arm">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.2 0.2 0.2" specular="0 0 0"/>
+    <quality shadowsize="4096"/>
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.93 0.93 0.90" rgb2="0.86 0.86 0.83" width="300" height="300"/>
+    <material name="table" texture="grid" texrepeat="24 24" specular="0" shininess="0" reflectance="0"/>
+    <material name="blue" rgba="0.20 0.45 0.85 1"/>
+    <material name="green" rgba="0.25 0.70 0.35 1"/>
+    <material name="joint" rgba="0.2 0.2 0.2 1"/>
+    <material name="puck" rgba="0.90 0.35 0.15 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0.3 -0.3 1.5" dir="-0.2 0.2 -1" directional="true" castshadow="false" diffuse="0.5 0.5 0.5" specular="0 0 0"/>
+    <geom name="table" type="plane" size="1.2 1.2 0.01" material="table"/>
+    <geom name="goal" type="cylinder" pos="0.30 0.05 0.0005" size="0.04 0.0005" rgba="0.95 0.8 0.1 0.6" contype="0" conaffinity="0"/>
+    <body name="base" pos="0 0 0.03">
+      <geom type="cylinder" size="0.03 0.03" material="joint" contype="0" conaffinity="0"/>
+      <body name="link1">
+        <joint name="shoulder" type="hinge" axis="0 0 1" range="-2.8 2.8" limited="true" damping="0.5"/>
+        <geom type="capsule" fromto="0 0 0 0.2 0 0" size="0.012" material="blue" contype="0" conaffinity="0"/>
+        <body name="link2" pos="0.2 0 0">
+          <joint name="elbow" type="hinge" axis="0 0 1" range="-2.6 2.6" limited="true" damping="0.3"/>
+          <geom type="cylinder" size="0.018 0.02" material="joint" contype="0" conaffinity="0"/>
+          <geom type="capsule" fromto="0 0 0 0.2 0 0" size="0.010" material="green" contype="0" conaffinity="0"/>
+          <geom name="pusher" type="cylinder" pos="0.2 0 -0.01" size="0.015 0.012" rgba="0.15 0.15 0.15 1"/>
+          <site name="tip" pos="0.2 0 0" size="0.006" rgba="1 1 1 1"/>
+        </body>
+      </body>
+    </body>
+    <body name="puck" pos="0.2 0.2 0.012">
+      <freejoint name="puck"/>
+      <geom name="puck" type="cylinder" size="0.025 0.012" material="puck" mass="0.05" friction="0.3 0.005 0.0001"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="shoulder" joint="shoulder" kp="20" ctrlrange="-2.8 2.8"/>
+    <position name="elbow" joint="elbow" kp="10" ctrlrange="-2.6 2.6"/>
+  </actuator>
+</mujoco>
